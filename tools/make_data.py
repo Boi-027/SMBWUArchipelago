@@ -26,7 +26,7 @@ COURSES = [
 KINDS = {20: ("GHOST", "Ghost House"), 21: ("TOWER1", "Tower"), 22: ("TOWER2", "Tower 2"), 23: ("CASTLE", "Castle"),
          37: ("AIRSHIP", "Airship"), 42: ("CASTLE", "Castle"), 43: ("CASTLE2", "Castle 2")}
 STAR_COIN_BLOCKS = (59, 60, 61)
-CHECKPOINT, GOALS = 25, {"Common": 31, "RDashRes": 630}
+CHECKPOINT, GOALS = 25, {"Common": (31, 503), "RDashRes": (630, 631)}  # the second: painted courses
 # What a block holds: the low digit of its settings. 1 is a coin; digits not listed here are not known for certain.
 CONTENTS = {2: "Fire Flower", 14: "Super Acorn", 15: "Ice Flower"}
 PLAIN = {0, 1, 11}
@@ -79,11 +79,12 @@ for campaign, (folder, names) in enumerate((("Common", "US/English/course_name.m
             key, short = label(w + 1, number)
             title = text(names, f"CourseName_{'SECRET' if key.startswith('SECRET') else w + 1}-{key}")
             found = list(objects(folder, f"{w + 1}-{number}"))
-            secret = any(kind == GOALS[folder] and p0 >> 28 for kind, p0, _ in found)
+            goals = [p0 for kind, p0, _ in found if kind in GOALS[folder]]
+            secret = any(p0 >> 28 for p0 in goals)
             checkpoint = any(kind == CHECKPOINT for kind, _, _ in found)
             holds = {p1 & 0xF for kind, _, p1 in found if kind in STAR_COIN_BLOCKS} - PLAIN
             powers = ["?"] if holds - set(CONTENTS) else sorted(CONTENTS[h] for h in holds)
-            rows.append((campaign, w + 1, f"{w + 1}-{short} {title}", secret, checkpoint, powers))
+            rows.append((campaign, w + 1, f"{w + 1}-{short} {title}", secret, checkpoint, powers, bool(goals)))
             if not campaign:
                 flags.append((w, number - 1, flag))
             print(rows[-1], flush=True)
@@ -92,10 +93,11 @@ first, challenges = 0, []
 for i, number in enumerate(CHALLENGES):
     category = next(name for end, name in CATEGORIES if i < end)
     challenges.append((category, text("US/English/challenge_mode.msbt", f"Challenge_Title_{number:03}")))
+assert all(r[6] or any(end in r[2] for end in ("Tower", "Castle", "Airship")) for r in rows)  # the rest end in a boss
 assert len(rows) == 164 and len(set(CHALLENGES)) == 80 and len({r[2] for r in rows[:82]}) == 82
 
 out = '"""Made by tools/make_data.py."""\n\n'
-out += "# campaign (0 Mario, 1 Luigi), world, name, secret exit, checkpoint flag, power-ups its blocks hold (\"?\": any)\n"
+out += "# campaign (0 Mario, 1 Luigi), world, name, secret exit, checkpoint flag, power-ups its blocks hold (\"?\": any),\n# goal pole\n"
 out += "COURSES = [\n" + "".join(f"    {row!r},\n" for row in rows) + "]\n\n"
 out += "# category, name; in the save's order\nCHALLENGES = [\n" + "".join(f"    {c!r},\n" for c in challenges) + "]\n"
 (HERE / "worlds/nsmbu/data.py").write_text(out, encoding="utf-8", newline="\n")

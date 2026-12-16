@@ -10,14 +10,14 @@
 ![Archipelago 0.6.4+](https://img.shields.io/badge/Archipelago-0.6.4%2B-6d8be8)
 ![NSMBU Recompiled 0.15.1](https://img.shields.io/badge/NSMBU%20Recompiled-0.15.1-e4372b)
 ![Game version USA](https://img.shields.io/badge/NSMBU%20%2B%20NSLU-USA-3f8f5f)
-![Checks](https://img.shields.io/badge/checks-up%20to%201013-f2b632)
+![Checks](https://img.shields.io/badge/checks-up%20to%201145-f2b632)
 ![Status: early](https://img.shields.io/badge/status-early%20alpha-orange)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
 </div>
 
-Every course clear, Star Coin, checkpoint flag, secret exit, challenge medal and Boost Rush pack is a check. Worlds,
-power-ups, game modes and the Star Coins that open Peach's Castle come from the multiworld. The Archipelago client is
+Every course clear, Star Coin, checkpoint flag, flagpole top, secret exit, challenge medal and Boost Rush pack is a check.
+Worlds, power-ups, game modes and the Star Coins that open Peach's Castle come from the multiworld. The Archipelago client is
 built into the game.
 
 ---
@@ -57,6 +57,9 @@ Superstar Road opens with one item too, all nine courses at once.
 ### Star Coins from the multiworld
 Peach's Castle counts the Star Coins you've **received**. One you pick up is a check: it sends an item to somebody and
 adds nothing to your own count. Collecting all of a world's Star Coins is one more check.
+
+### The top of the flagpole
+Grab the very top of a goal pole, where the game gives a 1-Up, for one more check. It works in both games.
 
 ### Progressive power-ups
 Super Mushroom, Fire Flower, Ice Flower, Super Acorn, Propeller Mushroom, Penguin Suit, Mini Mushroom, Super Star and
@@ -138,6 +141,7 @@ Archipelago. The game you had is kept as `data/bin/nsmbu-original.exe`: to unins
 | `star_coin_checks` | on | Each Star Coin |
 | `world_star_coin_checks` | on | All Star Coins of a world |
 | `checkpoint_checks` | on | Each checkpoint flag. *New Super Luigi U* has none |
+| `flagpole_checks` | on | The top of each goal pole. Courses that end in a boss have none |
 | `secret_exit_checks` | on | Each secret exit |
 | `challenge_checks` | bronze | `off`, `bronze`, `silver` or `gold`: every medal up to that one |
 | `boost_mode_challenges` | off | Adds the challenges that need a second player on the GamePad |
@@ -171,14 +175,15 @@ tools\python\python.exe SMBWUArchipelago\patch\build_game.py
 
 ## Notes
 
-- **Early alpha.** Tested in the game: Star Coins, checkpoint flags, clears, all nine worlds' locks and jumps, power-up
+- **Early alpha.** Tested in the game: Star Coins, checkpoint flags, flagpole tops, clears, all nine worlds' locks and jumps, power-up
   locks, challenge and Boost Rush unlocks, every trap, DeathLink both ways and *New Super Luigi U*.
   Coin Battle, Boost Mode challenges and a full run to Bowser haven't been played yet:
   [tell me](https://github.com/Boi-027/SMBWUArchipelago/issues) what breaks.
 - Only the USA disc with both games works for now.
 - The game only lets you quit a course you've already cleared, as it always did.
 - Updating or reinstalling the port replaces the game: run `Install.bat` again after it.
-- Logic expects the power-ups a course's blocks hold before it asks for that course's Star Coins or secret exit.
+- Logic expects the power-ups a course's blocks hold before it asks for that course's Star Coins, flagpole top or
+  secret exit.
 
 ## Credits
 

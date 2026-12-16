@@ -85,6 +85,12 @@ class CheckpointChecks(DefaultOnToggle):
     display_name = "Checkpoint Flag Checks"
 
 
+class FlagpoleChecks(DefaultOnToggle):
+    """Grabbing the very top of a goal pole, where the game gives a 1-Up, is a check. Courses that end in a boss have no
+    pole. With two goals in a course, either one counts."""
+    display_name = "Top of Flagpole Checks"
+
+
 class SecretExitChecks(DefaultOnToggle):
     """Finding a secret exit is a check."""
     display_name = "Secret Exit Checks"
@@ -141,6 +147,7 @@ class NSMBUOptions(PerGameCommonOptions):
     star_coin_checks: StarCoinChecks
     world_star_coin_checks: WorldStarCoinChecks
     checkpoint_checks: CheckpointChecks
+    flagpole_checks: FlagpoleChecks
     secret_exit_checks: SecretExitChecks
     challenge_checks: ChallengeChecks
     boost_mode_challenges: BoostModeChallenges

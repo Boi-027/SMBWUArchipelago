@@ -68,7 +68,7 @@ constexpr const char *game_name = "New Super Mario Bros. U";
 // Ids, shared with worlds/nsmbu. A course location is base + (campaign * 82 + index in courses) * 8 + kind.
 constexpr int64_t base_id = 4'300'000;
 constexpr int stride = 8, course_count = int(std::size(courses)), final_battle = 72;
-enum Kind { Clear, SecretExit, StarCoin, Checkpoint = 5 }; // StarCoin + 0..2
+enum Kind { Clear, SecretExit, StarCoin, Checkpoint = 5, Flagpole }; // StarCoin + 0..2
 constexpr int64_t world_coins = base_id + 2000;  // + campaign * 10 + world
 constexpr int64_t challenge = base_id + 3000;    // + challenge * 3 + medal
 constexpr int64_t boost_rush = base_id + 4000;   // + pack
@@ -1282,6 +1282,13 @@ HOOK(0224A288) { // map: is this course of Superstar Road open? The game wants a
     f_0224A288_orig(c);
     std::lock_guard lk(mu);
     if (!c->r[3] && have_slot && campaign >= 0 && world_open(campaign, 9)) c->r[3] = 2; // 2: its coins are complete
+}
+HOOK(027820DC) { // goal pole: a player grabbed it. Gives back the height, in eight bands from the top.
+    const uint32_t pole = c->r[3], player = c->r[5];
+    f_027820DC_orig(c);
+    std::lock_guard lk(mu);
+    if (have_slot && in_story() && current_course >= 0 && c->r[3] == 0 && player < 4 && ld8(pole + 0x1D8F) >> player & 1)
+        check(course_location(campaign, current_course, Flagpole)); // the same two things the game wants for its 1-Up
 }
 HOOK(02632748) { // main menu: a button was chosen
     const uint32_t menu = c->r[3], button = c->r[4];

@@ -11,7 +11,7 @@ GAME = "New Super Mario Bros. U"
 # Shared with client/archipelago.cpp. Course locations: BASE + index in COURSES * STRIDE + kind.
 BASE = 4_300_000
 STRIDE = 8
-CLEAR, SECRET_EXIT, STAR_COIN, CHECKPOINT = 0, 1, 2, 5  # STAR_COIN + 0..2
+CLEAR, SECRET_EXIT, STAR_COIN, CHECKPOINT, FLAGPOLE = 0, 1, 2, 5, 6  # STAR_COIN + 0..2
 WORLD_COINS, CHALLENGE, BOOST_RUSH, COIN_BATTLE = BASE + 2000, BASE + 3000, BASE + 4000, BASE + 4100
 ITEM = BASE + 5000
 
@@ -44,7 +44,7 @@ ITEMS |= {name: (ITEM + 500 + i, IC.trap) for i, name in enumerate(TRAPS)}
 
 
 def course_checks(index: int) -> dict[str, int]:
-    campaign, _, name, secret, checkpoint, _ = COURSES[index]
+    campaign, _, name, secret, checkpoint, _, pole = COURSES[index]
     name, base = PREFIX[campaign] + name, BASE + index * STRIDE
     checks = {f"{name} - Clear": base + CLEAR}
     if secret:
@@ -52,6 +52,8 @@ def course_checks(index: int) -> dict[str, int]:
     checks |= {f"{name} - Star Coin {n + 1}": base + STAR_COIN + n for n in range(3)}
     if checkpoint:
         checks[f"{name} - Checkpoint Flag"] = base + CHECKPOINT
+    if pole:
+        checks[f"{name} - Top of Flagpole"] = base + FLAGPOLE
     return checks
 
 
@@ -167,12 +169,14 @@ class NSMBUWorld(World):
             off |= {STAR_COIN, STAR_COIN + 1, STAR_COIN + 2}
         if not options.checkpoint_checks:
             off.add(CHECKPOINT)
+        if not options.flagpole_checks:
+            off.add(FLAGPOLE)
         if not options.secret_exit_checks:
             off.add(SECRET_EXIT)
         # The map's only way to this airship is the one the game opens from World 3 or World 4.
         airship_from = [self.world_item(campaign, w) for w in (3, 4)]
 
-        for index, (_, _, name, _, _, names) in courses:
+        for index, (_, _, name, _, _, names, _) in courses:
             island, airship = "Secret Island" in name, name.startswith("5-Airship")
 
             def reach(state, island=island, airship=airship) -> bool:

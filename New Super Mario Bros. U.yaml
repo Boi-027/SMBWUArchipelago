@@ -11,6 +11,7 @@ New Super Mario Bros. U:
   star_coin_checks: true
   world_star_coin_checks: true
   checkpoint_checks: true
+  flagpole_checks: true        # the top of each goal pole
   secret_exit_checks: true
   challenge_checks: bronze     # off, bronze, silver, gold
   boost_mode_challenges: false

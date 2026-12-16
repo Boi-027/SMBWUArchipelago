@@ -8,3 +8,4 @@
 029E42FC same  # number of a label's text: for the connect window's texts
 029E4418 same  # text by number: the same
 0224A288 same  # map: whether a course of Superstar Road is open; the game wants all Star Coins of a world for it
+027820DC same  # goal pole: a player grabbed it, and how high

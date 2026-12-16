@@ -3,8 +3,8 @@
 Played in the New Super Mario Bros. U Recompiled PC port, which connects to Archipelago itself. New Super Luigi U can be
 played instead, or together with it.
 
-**Checks:** course clears, Star Coins, all Star Coins of a world, checkpoint flags, secret exits, Challenge medals, Boost
-Rush packs, and Coin Battles.
+**Checks:** course clears, Star Coins, all Star Coins of a world, checkpoint flags, the top of goal poles, secret exits,
+Challenge medals, Boost Rush packs, and Coin Battles.
 
 **Items:** worlds, power-ups, Star Coins, the Challenges, Boost Rush and Coin Battle modes, extra lives, time, coins,
 reserve items, and traps.
@@ -18,4 +18,4 @@ sends an item to somebody and adds nothing to your own count. To get all of your
 `Star Coin` under `non_local_items` in your YAML.
 
 A locked power-up does nothing when touched. Logic expects the power-ups a course's blocks hold before it asks for its
-Star Coins or secret exit, so you can often go early.
+Star Coins, flagpole top or secret exit, so you can often go early.
