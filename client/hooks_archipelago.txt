@@ -1,0 +1,10 @@
+# builds: NSMBU_NSLU_USA
+# Game functions the Archipelago client wraps. Canonical (USA 1.3.0) addresses.
+029D7648 same  # SaveMgr::applySaveFile: which file is played, Mario's or Luigi's
+02924E98 same  # PlayerObject::setPlayerMode: locked power-ups
+0294FD04 same  # PlayerBase: Super Star start
+02632748 same  # main menu: the button that was chosen
+02633978 same  # main menu: the state that shows SpotPass' windows, and now the connect window
+029E42FC same  # number of a label's text: for the connect window's texts
+029E4418 same  # text by number: the same
+0224A288 same  # map: whether a course of Superstar Road is open; the game wants all Star Coins of a world for it

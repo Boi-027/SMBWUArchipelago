@@ -1,0 +1,22 @@
+name: YourName
+game: New Super Mario Bros. U
+New Super Mario Bros. U:
+  games: mario                 # mario, luigi, merged, separate
+  goal: bowser                 # bowser, star_coin_hunt
+  castle_star_coins: 60
+  star_coin_hunt_goal: 100
+  extra_star_coins: 20
+  superstar_road: true
+  power_ups: progressive       # vanilla, individual, progressive
+  star_coin_checks: true
+  world_star_coin_checks: true
+  checkpoint_checks: true
+  secret_exit_checks: true
+  challenge_checks: bronze     # off, bronze, silver, gold
+  boost_mode_challenges: false
+  boost_rush_checks: true
+  coin_battle_checks: 0
+  trap_percentage: 15
+  death_link: false
+  # With other players: put all your Star Coins in their games. Remove this line for a solo seed.
+  non_local_items: ["Star Coin"]

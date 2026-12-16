@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# game files: never publish
+*.szs
+*.msbt
+*.rpx
+*.wua
+*.wux
+*.wud
