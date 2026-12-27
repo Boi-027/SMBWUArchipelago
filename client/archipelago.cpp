@@ -684,7 +684,7 @@ void apply_effects(Cpu *cpu, std::unique_lock<std::mutex> &lk) { // in the story
     save_run();
     if (!mode) return;
     lk.unlock(); // the game asks this client about the new power
-    guest_call(cpu, GC(0x02924E98), {actor, mode > 1 ? 1u : 0u, 0});
+    guest_call(cpu, GC(0x02931D18), {actor, mode > 1 ? 1u : 0u}); // also sets the mode being changed to, as damage needs
     lk.lock();
 }
 
@@ -1268,7 +1268,9 @@ HOOK(029D7648) { // SaveMgr::applySaveFile(manager, file): files 0-2 are Mario's
     campaign = file / 3;
 }
 HOOK(02924E98) { // PlayerObject::setPlayerMode(player, mode, temporary)
-    c->r[4] = allowed_mode(ld32(c->r[3] + 0x500), c->r[4]);
+    const uint32_t wanted = c->r[4];
+    c->r[4] = allowed_mode(ld32(c->r[3] + 0x500), wanted);
+    if (c->r[4] != wanted) st32(c->r[3] + 0x2770, c->r[4]); // the mode being changed to: nothing hurts the player until both agree
     f_02924E98_orig(c);
 }
 HOOK(0294FD04) { // PlayerBase: the Super Star starts
@@ -1297,10 +1299,12 @@ HOOK(02632748) { // main menu: a button was chosen
         open_dialog();
         c->r[4] = 7; // the state SpotPass has: it waits for a window
     } else if (button >= 4 && button <= 6) {
+        static constexpr Mode modes[] = {BoostRush, Challenges, CoinBattle}; // on screen, from the left: 5, 4, 6
+        const Mode mode = modes[button - 4];
         std::lock_guard lk(mu);
-        if (have_slot && !mode_open(int(button) - 4)) {
+        if (have_slot && !mode_open(mode)) {
             stay = true;
-            add_text("Still locked: " + std::string(mode_names[button - 4]) + ".", red);
+            add_text("Still locked: " + std::string(mode_names[mode]) + ".", red);
         }
     }
     if (stay) st8(menu + 0x3FDB, 0);

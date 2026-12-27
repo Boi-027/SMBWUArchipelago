@@ -7,6 +7,7 @@
 
 <img src="docs/images/menu.jpg" alt="The main menu, with an Archipelago button where Bonus Videos was" width="720">
 
+![Version 0.2.1](https://img.shields.io/badge/version-0.2.1-8a5cd1)
 ![Archipelago 0.6.4+](https://img.shields.io/badge/Archipelago-0.6.4%2B-6d8be8)
 ![NSMBU Recompiled 0.15.1](https://img.shields.io/badge/NSMBU%20Recompiled-0.15.1-e4372b)
 ![Game version USA](https://img.shields.io/badge/NSMBU%20%2B%20NSLU-USA-3f8f5f)
@@ -22,10 +23,21 @@ built into the game.
 
 ---
 
+## What's new in 0.2.1
+
+- Touching a power-up you haven't received no longer makes you invincible for the rest of the course. The Power-Down
+  Trap had the same bug.
+- **Challenges** and **Boost Rush** on the main menu now each check their own item. They were swapped.
+
+Seeds and saves from 0.2.0 still work: see [Updating](#updating).
+
+---
+
 ## Contents
 - [Features](#features)
 - [What you need](#what-you-need)
 - [Install](#install)
+- [Updating](#updating)
 - [Play](#play)
 - [Options](#options)
 - [Building from source](#building-from-source)
@@ -105,6 +117,14 @@ Every run gets its own save. Your normal save is never touched, and checks made 
 
 It builds the game again with the client inside, puts Archipelago on the main menu, and puts `nsmbu.apworld` into
 Archipelago. The game you had is kept as `data/bin/nsmbu-original.exe`: to uninstall, rename it back to `nsmbu.exe`.
+
+---
+
+## Updating
+
+1. Close the game, and keep a copy of your `New Super Mario Bros. U.yaml` if you edited it.
+2. Replace the `archipelago` folder next to `NSMBU.exe` with the new one.
+3. Run **Install.bat** again, then carry on with your run.
 
 ---
 
